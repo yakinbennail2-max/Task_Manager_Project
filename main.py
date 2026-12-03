@@ -7,6 +7,7 @@ while True:
     print("1. Add Task")
     print("2. Display Tasks")
     print("3. Search Task")
+    print("4. Edit Task")
     print("0. Exit")
 
     choice = input("Choose an option: ")
@@ -43,5 +44,31 @@ while True:
 
         if not found:
             print("No matching tasks found.")
+    elif choice == "4":
+
+        if len(tasks) == 0:
+            print("No tasks available.")
+
+        else:
+            print("\nTasks:")
+
+        for index, task in enumerate(tasks, start=1):
+            print(f"{index}. {task}")
+
+        task_number = int(input("Enter task number to edit: "))
+
+        if 1 <= task_number <= len(tasks):
+
+            new_title = input("Enter new task title: ")
+
+            if new_title.strip() == "":
+                print("Task title cannot be empty.")
+
+            else:
+                tasks[task_number - 1] = new_title
+                print("Task updated successfully.")
+
+        else:
+            print("Invalid task number.")
     else:
         print("Invalid option. Try again.")
