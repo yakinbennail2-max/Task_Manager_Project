@@ -21,7 +21,11 @@ while True:
         if task.strip() == "":
             print("Task title cannot be empty.")
         else:
-            tasks.append(task)
+            tasks.append({
+                "title": task,
+                "completed": False
+            })
+
             print("Task added successfully.")
     elif choice == "2":
 
@@ -31,7 +35,10 @@ while True:
             print("\nTasks:")
 
             for index, task in enumerate(tasks, start=1):
-                print(f"{index}. {task}")
+
+                status = "Completed" if task["completed"] else "Pending"
+
+                print(f"{index}. {task['title']} [{status}]")
     elif choice == "3":
 
         keyword = input("Enter keyword: ")
@@ -39,8 +46,8 @@ while True:
         found = False
 
         for task in tasks:
-            if keyword.lower() in task.lower():
-                print(task)
+            if keyword.lower() in task["title"].lower():
+                print(task["title"])
                 found = True
 
         if not found:
@@ -54,7 +61,7 @@ while True:
             print("\nTasks:")
 
         for index, task in enumerate(tasks, start=1):
-            print(f"{index}. {task}")
+            print(f"{index}. {task['title']}")
 
         task_number = int(input("Enter task number to edit: "))
 
@@ -66,18 +73,18 @@ while True:
                 print("Task title cannot be empty.")
 
             else:
-                tasks[task_number - 1] = new_title
+                tasks[task_number - 1]["title"] = new_title
                 print("Task updated successfully.")
 
         else:
             print("Invalid task number.")
     elif choice == "5":
         if len(tasks) == 0:
-           print("No tasks available.")
+            print("No tasks available.")
         else:
-           print("\nTasks:")
+            print("\nTasks:")
         for index, task in enumerate(tasks, start=1):
-            print(f"{index}. {task}")
+            print(f"{index}. {task['title']}")
         task_number = int(input("Enter task number to delete: "))
         if 1 <= task_number <= len(tasks):
             deleted_task = tasks.pop(task_number - 1)
