@@ -9,6 +9,7 @@ while True:
     print("3. Search Task")
     print("4. Edit Task")
     print("5. Delete Task")
+    print("6.Mark Task as completed")
     print("0. Exit")
 
     choice = input("Choose an option: ")
@@ -89,6 +90,19 @@ while True:
         if 1 <= task_number <= len(tasks):
             deleted_task = tasks.pop(task_number - 1)
             print(f"Task '{deleted_task}' deleted successfully.")
+        else:
+            print("Invalid task number.")
+    elif choice == "6":
+        if len(tasks) == 0:
+            print("No tasks available.")
+        else:
+            print("\nTasks:")
+        for index, task in enumerate(tasks, start=1):
+            print(f"{index}. {task['title']}")
+        task_number = int(input("Enter task number to mark as completed: "))
+        if 1 <= task_number <= len(tasks):
+            tasks[task_number - 1]["completed"] = True
+            print("Task marked as completed.")
         else:
             print("Invalid task number.")
     else:
